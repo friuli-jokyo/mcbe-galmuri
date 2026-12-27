@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@4700d737c3d7a2e7199f3d42a920f0bf7f34e411 # v2.0.1
+        with:
+          runtime: node@24
+          cache: true
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check
+        run: pnpm run type-check
+
+      - name: Convert fonts
+        run: pnpm run convert
+
+      - name: Build and validate resource pack
+        run: |
+          bash generate-mcpack.sh
+          python3 - <<'PY'
+          import json
+          import zipfile
+
+          with zipfile.ZipFile("GalmuriFont.mcpack") as pack:
+              assert pack.testzip() is None, "resource pack contains a corrupt file"
+              files = set(pack.namelist())
+              required = {"manifest.json", "pack_icon.png", "LICENSE"}
+              assert required <= files, f"missing required files: {required - files}"
+
+              manifest = json.loads(pack.read("manifest.json"))
+              for subpack in manifest["subpacks"]:
+                  folder = subpack["folder_name"]
+                  font_files = f"subpacks/{folder}/font/"
+                  assert font_files + "default8.png" in files, f"missing {font_files}default8.png"
+                  assert any(path.startswith(font_files + "glyph_") for path in files), \
+                      f"missing glyph pages in {font_files}"
+          PY
