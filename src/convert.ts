@@ -11,7 +11,7 @@ for (const variant of FONT_VARIANTS) {
         input: fs.createReadStream(`./bdf/${variant.name}.bdf`),
         crlfDelay: Infinity
     });
-    const font = await $Font(fontInput);
+    const font = await $Font(fontInput[Symbol.asyncIterator]());
 
     if (variant.name == "Galmuri7") {
         fs.writeFileSync(
