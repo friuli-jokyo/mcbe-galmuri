@@ -23,7 +23,6 @@
     "@napi-rs/canvas": "^1.0.3",
     "bdfparser": "^2.2.5",
     "octokit": "^5.0.5",
-    "readlineiter": "^1.0.1",
     "unzipit": "^2.0.3"
   },
   "devDependencies": {

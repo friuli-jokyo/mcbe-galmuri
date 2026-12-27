@@ -216,9 +216,6 @@ importers:
       octokit:
         specifier: ^5.0.5
         version: 5.0.5
-      readlineiter:
-        specifier: ^1.0.1
-        version: 1.0.1
       unzipit:
         specifier: ^2.0.3
         version: 2.0.3
@@ -742,10 +739,6 @@ packages:
     resolution: {integrity: sha512-4+/OFSqOjoyULo7eN7EA97DE0Xydj/PW5aIckxqQIoFjFwqXKuFCvXUJObyJfBF9Khu4RL/jlDRI9FPaMGfPnw==}
     engines: {node: '>= 20'}
 
-  readlineiter@1.0.1:
-    resolution: {integrity: sha512-MBYfZO9b2UMXlIOHtx7CvlzCcGWPJqJS8Oaok02LaTiWNrBVuM74BE1xl3Z93NW48WSVwyds7XPJFhv7Skm5gw==}
-    engines: {node: '>= 12.0'}
-
   toad-cache@3.7.4:
     resolution: {integrity: sha512-m1TdR/rvT7kgGJZhspNtXdsdYk0fddFpJJFlG5s+UkPFo6lkLoZ3YLOaovPYjq1R75NP5JfeTlSHaOsE09peCg==}
     engines: {node: '>=20'}
@@ -1180,8 +1173,6 @@ snapshots:
       '@octokit/request-error': 7.1.1
       '@octokit/types': 16.0.0
       '@octokit/webhooks': 14.2.0
-
-  readlineiter@1.0.1: {}
 
   toad-cache@3.7.4: {}
 
