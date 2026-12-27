@@ -1,5 +1,5 @@
 import { $Font } from "bdfparser";
-import getline from "readlineiter"
+import { createInterface } from "node:readline";
 import * as fs from "fs";
 import { FONT_VARIANTS } from "./common";
 import { generateGridFontImage, generatePackImage } from "./util";
@@ -7,7 +7,11 @@ import { generateGridFontImage, generatePackImage } from "./util";
 const default8 = fs.readFileSync("./src/default8.txt", "utf-8");
 
 for (const variant of FONT_VARIANTS) {
-    const font = await $Font(getline(`./bdf/${variant.name}.bdf`));
+    const fontInput = createInterface({
+        input: fs.createReadStream(`./bdf/${variant.name}.bdf`),
+        crlfDelay: Infinity
+    });
+    const font = await $Font(fontInput[Symbol.asyncIterator]());
 
     if (variant.name == "Galmuri7") {
         fs.writeFileSync(
