@@ -6,6 +6,7 @@
   "scripts": {
     "download": "tsx src/download.ts",
     "convert": "tsx src/convert.ts",
+    "test": "tsx --test src/*.test.ts",
     "type-check": "tsc --noEmit"
   },
   "keywords": [],
